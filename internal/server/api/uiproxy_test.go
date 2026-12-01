@@ -10,8 +10,8 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/api"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 const (

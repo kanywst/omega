@@ -16,7 +16,7 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // SCIMConfig lets one identity provider provision users and groups over

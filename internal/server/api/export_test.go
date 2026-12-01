@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // SameTargetURIForTest exposes sameTargetURI to the external test package.

@@ -3,7 +3,7 @@ package identity_test
 import (
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 func TestAsSourceWrapsBareAuthority(t *testing.T) {

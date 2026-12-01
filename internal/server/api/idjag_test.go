@@ -22,11 +22,11 @@ import (
 	"github.com/go-jose/go-jose/v4/jwt"
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/api"
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/oidc"
-	"github.com/kanywst/omega/internal/server/policy"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 const (

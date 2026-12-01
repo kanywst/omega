@@ -13,10 +13,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/api"
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/policy"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 const scimToken = "0123456789abcdef0123456789abcdef"

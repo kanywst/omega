@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/metrics"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/metrics"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // MaxPolicyBytes caps the Cedar text of one stored policy.

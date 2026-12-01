@@ -31,17 +31,17 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 
-	"github.com/kanywst/omega/internal/server/api"
-	"github.com/kanywst/omega/internal/server/attest"
-	"github.com/kanywst/omega/internal/server/audit"
-	"github.com/kanywst/omega/internal/server/federation"
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/metrics"
-	oidcpkg "github.com/kanywst/omega/internal/server/oidc"
-	"github.com/kanywst/omega/internal/server/policy"
-	"github.com/kanywst/omega/internal/server/storage"
-	"github.com/kanywst/omega/internal/server/tracing"
-	"github.com/kanywst/omega/internal/version"
+	"github.com/dyokto/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/attest"
+	"github.com/dyokto/omega/internal/server/audit"
+	"github.com/dyokto/omega/internal/server/federation"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/metrics"
+	oidcpkg "github.com/dyokto/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/tracing"
+	"github.com/dyokto/omega/internal/version"
 )
 
 // buildK8sClient resolves a kube-apiserver client for --k8s-attest.

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kanywst/omega/internal/cli"
+	"github.com/dyokto/omega/internal/cli"
 )
 
 func main() {

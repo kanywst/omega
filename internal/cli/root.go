@@ -3,7 +3,7 @@ package cli
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/kanywst/omega/internal/version"
+	"github.com/dyokto/omega/internal/version"
 )
 
 func NewRootCommand() *cobra.Command {

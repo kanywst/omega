@@ -24,12 +24,12 @@ import (
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
 
-	"github.com/kanywst/omega/internal/agent/attestor"
-	k8sattestor "github.com/kanywst/omega/internal/agent/attestor/k8s"
-	"github.com/kanywst/omega/internal/agent/localpdp"
-	"github.com/kanywst/omega/internal/agent/workloadapi"
-	"github.com/kanywst/omega/internal/server/tracing"
-	"github.com/kanywst/omega/internal/version"
+	"github.com/dyokto/omega/internal/agent/attestor"
+	k8sattestor "github.com/dyokto/omega/internal/agent/attestor/k8s"
+	"github.com/dyokto/omega/internal/agent/localpdp"
+	"github.com/dyokto/omega/internal/agent/workloadapi"
+	"github.com/dyokto/omega/internal/server/tracing"
+	"github.com/dyokto/omega/internal/version"
 )
 
 func newAgentCommand() *cobra.Command {

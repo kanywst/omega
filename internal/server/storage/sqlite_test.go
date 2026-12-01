@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 func newStore(t *testing.T) *storage.Store {

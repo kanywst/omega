@@ -16,7 +16,7 @@ import (
 	"github.com/go-jose/go-jose/v4"
 	"github.com/go-jose/go-jose/v4/jwt"
 
-	"github.com/kanywst/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/oidc"
 )
 
 // fakeIDP serves an OIDC discovery document and a JWKS that lets

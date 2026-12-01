@@ -39,7 +39,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/kanywst/omega
+        - github.com/dyokto/omega
   exclusions:
     generated: lax
     paths:

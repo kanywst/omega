@@ -27,7 +27,7 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 const testPCAARN = "arn:aws:acm-pca:us-east-1:111122223333:certificate-authority/11111111-2222-3333-4444-555555555555"

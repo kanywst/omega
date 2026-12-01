@@ -19,9 +19,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 
-	omegav1alpha1 "github.com/kanywst/omega/internal/operator/api/v1alpha1"
+	omegav1alpha1 "github.com/dyokto/omega/internal/operator/api/v1alpha1"
 )
 
 // DomainReconciler watches OmegaDomain CRs and ensures the corresponding

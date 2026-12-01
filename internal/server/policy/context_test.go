@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/policy"
 )
 
 func TestEvaluateEmitsDecisionContext(t *testing.T) {

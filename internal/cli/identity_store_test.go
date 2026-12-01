@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 func TestIdentityStoreRoundTripsAndMarksFollowers(t *testing.T) {

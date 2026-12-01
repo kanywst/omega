@@ -8,9 +8,9 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/metrics"
-	"github.com/kanywst/omega/internal/server/oidc"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/metrics"
+	"github.com/dyokto/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // OIDCExchangeRequest is the JSON body of POST /v1/oidc/exchange.

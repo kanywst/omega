@@ -8,7 +8,7 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/policy"
 )
 
 func engineWith(t *testing.T, cedarSrc string) *policy.Engine {

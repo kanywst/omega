@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/policy"
 )
 
 // decodeReq builds the request from JSON so the null values arrive exactly

@@ -1,4 +1,4 @@
-module github.com/kanywst/omega
+module github.com/dyokto/omega
 
 go 1.26.11
 

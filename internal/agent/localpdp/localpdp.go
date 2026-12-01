@@ -26,7 +26,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/policy"
 )
 
 // Config tunes the local PDP.

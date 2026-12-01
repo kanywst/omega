@@ -13,8 +13,8 @@ import (
 	"github.com/go-jose/go-jose/v4"
 	"github.com/go-jose/go-jose/v4/jwt"
 
-	"github.com/kanywst/omega/internal/server/metrics"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/metrics"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // UserTokenHeader carries the JWT-SVID of the person a --ui-proxy acts

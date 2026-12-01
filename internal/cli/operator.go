@@ -22,8 +22,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
-	omegav1alpha1 "github.com/kanywst/omega/internal/operator/api/v1alpha1"
-	"github.com/kanywst/omega/internal/operator/controller"
+	omegav1alpha1 "github.com/dyokto/omega/internal/operator/api/v1alpha1"
+	"github.com/dyokto/omega/internal/operator/controller"
 )
 
 // scheme aggregates the K8s built-in types (Pods, Events, ...) and the

@@ -52,11 +52,11 @@ The `vX.Y.Z` tag triggers two jobs in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 
 1. `image`: builds linux/amd64 + linux/arm64, pushes to
-   `ghcr.io/kanywst/omega:X.Y.Z` and the `:X.Y` and `:X.Y.Z-<sha>`
+   `ghcr.io/dyokto/omega:X.Y.Z` and the `:X.Y` and `:X.Y.Z-<sha>`
    floating tags.
 2. `chart-release`: packages `charts/omega`, appends to
    `gh-pages/index.yaml`, and publishes the chart at
-   `https://kanywst.github.io/omega/`.
+   `https://dyokto.github.io/omega/`.
 
 Do not hand-edit the `gh-pages` branch (see
 [CLAUDE.md](CLAUDE.md) note in the repo). The only manual touch was
@@ -71,11 +71,11 @@ the bootstrap orphan commit.
   ```text
   helm pull omega/omega --version X.Y.Z
   gh release download omega-X.Y.Z \
-    --repo kanywst/omega \
+    --repo dyokto/omega \
     --pattern 'omega-X.Y.Z.tgz.sigstore.json'
   cosign verify-blob \
     --bundle omega-X.Y.Z.tgz.sigstore.json \
-    --certificate-identity-regexp '^https://github\.com/kanywst/omega/\.github/workflows/ci\.yml@refs/tags/v' \
+    --certificate-identity-regexp '^https://github\.com/dyokto/omega/\.github/workflows/ci\.yml@refs/tags/v' \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
     omega-X.Y.Z.tgz
   ```
@@ -84,16 +84,16 @@ the bootstrap orphan commit.
   host's platform, so verify each explicitly:
 
   ```text
-  docker pull --platform linux/amd64 ghcr.io/kanywst/omega:X.Y.Z
-  docker pull --platform linux/arm64 ghcr.io/kanywst/omega:X.Y.Z
+  docker pull --platform linux/amd64 ghcr.io/dyokto/omega:X.Y.Z
+  docker pull --platform linux/arm64 ghcr.io/dyokto/omega:X.Y.Z
   ```
 
 - The image's keyless cosign signature verifies against the
   workflow that produced it:
 
   ```text
-  cosign verify ghcr.io/kanywst/omega:X.Y.Z \
-    --certificate-identity-regexp '^https://github\.com/kanywst/omega/\.github/workflows/ci\.yml@refs/tags/v' \
+  cosign verify ghcr.io/dyokto/omega:X.Y.Z \
+    --certificate-identity-regexp '^https://github\.com/dyokto/omega/\.github/workflows/ci\.yml@refs/tags/v' \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
   ```
 
@@ -106,24 +106,24 @@ the bootstrap orphan commit.
   per digest. Verifying only one arch leaves the other unchecked:
 
   ```text
-  AMD=$(crane digest --platform linux/amd64 ghcr.io/kanywst/omega:X.Y.Z)
-  ARM=$(crane digest --platform linux/arm64 ghcr.io/kanywst/omega:X.Y.Z)
+  AMD=$(crane digest --platform linux/amd64 ghcr.io/dyokto/omega:X.Y.Z)
+  ARM=$(crane digest --platform linux/arm64 ghcr.io/dyokto/omega:X.Y.Z)
 
   for DIGEST in "$AMD" "$ARM"; do
     cosign verify-attestation \
       --type spdxjson \
-      --certificate-identity-regexp '^https://github\.com/kanywst/omega/\.github/workflows/ci\.yml@refs/tags/v' \
+      --certificate-identity-regexp '^https://github\.com/dyokto/omega/\.github/workflows/ci\.yml@refs/tags/v' \
       --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-      "ghcr.io/kanywst/omega@$DIGEST"
+      "ghcr.io/dyokto/omega@$DIGEST"
   done
   ```
 
   Without `crane`, read the digests straight out of the index:
 
   ```text
-  TOKEN=$(curl -s 'https://ghcr.io/token?scope=repository:kanywst/omega:pull&service=ghcr.io' \
+  TOKEN=$(curl -s 'https://ghcr.io/token?scope=repository:dyokto/omega:pull&service=ghcr.io' \
     | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')
-  curl -s https://ghcr.io/v2/kanywst/omega/manifests/X.Y.Z \
+  curl -s https://ghcr.io/v2/dyokto/omega/manifests/X.Y.Z \
     -H "Authorization: Bearer $TOKEN" \
     -H 'Accept: application/vnd.oci.image.index.v1+json' \
     | python3 -c 'import sys,json
@@ -146,12 +146,12 @@ the bootstrap orphan commit.
   ties the provenance to the artefact you shipped:
 
   ```text
-  INDEX=$(crane digest ghcr.io/kanywst/omega:X.Y.Z)   # index, not per-arch
+  INDEX=$(crane digest ghcr.io/dyokto/omega:X.Y.Z)   # index, not per-arch
 
   gh auth status                                      # preflight
-  gh attestation verify "oci://ghcr.io/kanywst/omega@$INDEX" \
-    --repo kanywst/omega \
-    --signer-workflow kanywst/omega/.github/workflows/ci.yml
+  gh attestation verify "oci://ghcr.io/dyokto/omega@$INDEX" \
+    --repo dyokto/omega \
+    --signer-workflow dyokto/omega/.github/workflows/ci.yml
   ```
 
   Without `crane`, the index digest is the `Docker-Content-Digest`
@@ -162,7 +162,7 @@ the bootstrap orphan commit.
   image rather than a malformed request:
 
   ```text
-  curl -sI https://ghcr.io/v2/kanywst/omega/manifests/X.Y.Z \
+  curl -sI https://ghcr.io/v2/dyokto/omega/manifests/X.Y.Z \
     -H "Authorization: Bearer $TOKEN" \
     -H 'Accept: application/vnd.oci.image.index.v1+json' \
     | grep -i docker-content-digest

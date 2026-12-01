@@ -1,7 +1,7 @@
 # Omega
 
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/kanywst/omega/badge)](https://scorecard.dev/viewer/?uri=github.com/kanywst/omega)
-[![CodeQL](https://github.com/kanywst/omega/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kanywst/omega/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/dyokto/omega/badge)](https://scorecard.dev/viewer/?uri=github.com/dyokto/omega)
+[![CodeQL](https://github.com/dyokto/omega/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/dyokto/omega/actions/workflows/codeql.yml)
 
 > SPIFFE-compatible workload identity and OpenID AuthZEN 1.0 authorization in a single binary. Apache-2.0.
 
@@ -46,7 +46,7 @@ All three are evaluated by the same Cedar policies and recorded in the same log.
 ## Quickstart
 
 ```bash
-git clone https://github.com/kanywst/omega
+git clone https://github.com/dyokto/omega
 cd omega
 make docker-up                    # full stack in containers, no toolchain
 ```

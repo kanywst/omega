@@ -17,7 +17,7 @@ import (
 	"github.com/go-jose/go-jose/v4"
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/api"
 )
 
 type dpopKey struct {

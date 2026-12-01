@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/policy"
 )
 
 const (

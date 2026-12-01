@@ -32,7 +32,7 @@ import (
 	"k8s.io/apimachinery/pkg/fields"
 	"k8s.io/client-go/kubernetes"
 
-	"github.com/kanywst/omega/internal/server/attest"
+	"github.com/dyokto/omega/internal/server/attest"
 )
 
 // ErrNotAttested wraps every failure that means "this process is not a

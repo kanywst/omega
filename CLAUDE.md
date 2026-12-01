@@ -86,13 +86,13 @@ Locally, `golangci-lint run` works if your toolchain matches `go.mod`.
 
 Tagged `v*` pushes (e.g. `v0.0.2`) trigger:
 
-1. `image` job builds and pushes the multi-arch container to `ghcr.io/kanywst/omega:<tag>`.
+1. `image` job builds and pushes the multi-arch container to `ghcr.io/dyokto/omega:<tag>`.
 2. `chart-release` job (gated on `test` + `helm` passing) packages `charts/omega`, appends to `index.yaml`, and pushes both to the `gh-pages` branch via `helm/chart-releaser-action`.
 
-The Helm chart repo is served at `https://kanywst.github.io/omega/` (GitHub Pages → `gh-pages` / root). Consumers use:
+The Helm chart repo is served at `https://dyokto.github.io/omega/` (GitHub Pages → `gh-pages` / root). Consumers use:
 
 ```bash
-helm repo add omega https://kanywst.github.io/omega
+helm repo add omega https://dyokto.github.io/omega
 helm repo update
 helm install omega omega/omega --version <tag>
 ```
@@ -103,7 +103,7 @@ If a tag's `chart-release` job fails the typical cause is a missing or stale `gh
 
 ## Style
 
-- Go: `gofmt` + `goimports` with local prefix `github.com/kanywst/omega`.
+- Go: `gofmt` + `goimports` with local prefix `github.com/dyokto/omega`.
 - Markdown: must lint clean under `markdownlint-cli2` (`.markdownlint-cli2.jsonc`). Headings, lists, tables, and fenced code blocks need surrounding blank lines; every code fence needs a language tag (use `text` for plain output).
 - Comments: only when the *why* is non-obvious. Don't narrate the code.
 - Commit messages: Conventional Commits (`feat(scope): ...`, `fix: ...`, `chore: ...`, `docs: ...`).

@@ -38,7 +38,7 @@ info:
     identifier: Apache-2.0
   contact:
     name: Omega maintainers
-    url: https://github.com/kanywst/omega
+    url: https://github.com/dyokto/omega
 
 servers:
   - url: http://127.0.0.1:8080

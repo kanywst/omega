@@ -8,8 +8,8 @@ import (
 
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/federation"
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/federation"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 // upstreamFixture writes a trust bundle + JWKS to disk and returns the
