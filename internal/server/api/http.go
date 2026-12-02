@@ -25,17 +25,17 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/kanywst/omega/internal/server/attest"
-	"github.com/kanywst/omega/internal/server/federation"
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/metrics"
-	"github.com/kanywst/omega/internal/server/oidc"
-	"github.com/kanywst/omega/internal/server/policy"
-	"github.com/kanywst/omega/internal/server/storage"
-	"github.com/kanywst/omega/internal/server/tracing"
+	"github.com/dyokto/omega/internal/server/attest"
+	"github.com/dyokto/omega/internal/server/federation"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/metrics"
+	"github.com/dyokto/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/tracing"
 )
 
-var tracer = tracing.Tracer("github.com/kanywst/omega/internal/server/api")
+var tracer = tracing.Tracer("github.com/dyokto/omega/internal/server/api")
 
 // errIssuanceDisabledUpstream is surfaced (501) on the issuance and
 // token-exchange routes when the server runs in spire-upstream identity

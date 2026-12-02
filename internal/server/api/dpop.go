@@ -16,8 +16,8 @@ import (
 
 	"github.com/go-jose/go-jose/v4"
 
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/oidc"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/oidc"
 )
 
 // DPoP (RFC 9449) proof verification for the endpoints that accept or

@@ -16,7 +16,7 @@ import (
 	"github.com/go-jose/go-jose/v4/jwt"
 	"github.com/spiffe/go-spiffe/v2/spiffeid"
 
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 // upstreamAuthority stands in for an external SPIRE / Istio trust domain: a

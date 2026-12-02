@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/identity"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 type fakeKeeper struct{ got [][32]byte }

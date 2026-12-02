@@ -15,8 +15,8 @@ import (
 	commonpb "go.opentelemetry.io/proto/otlp/common/v1"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/kanywst/omega/internal/server/audit"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/audit"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // startOTLPSink returns an httptest.Server that decodes

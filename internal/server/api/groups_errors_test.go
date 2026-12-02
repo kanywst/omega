@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/api"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/api"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 func TestDomainAndGroupErrorPaths(t *testing.T) {

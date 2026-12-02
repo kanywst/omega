@@ -12,7 +12,7 @@ import (
 
 	_ "github.com/lib/pq"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // pgDSN returns the Postgres DSN to test against, or skips the test if

@@ -11,7 +11,7 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 // upstreamBundle returns a valid X.509 bundle PEM by borrowing a built-in

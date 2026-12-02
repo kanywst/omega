@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	k8sattestor "github.com/kanywst/omega/internal/agent/attestor/k8s"
+	k8sattestor "github.com/dyokto/omega/internal/agent/attestor/k8s"
 )
 
 func writePair(t *testing.T, dir, cn string, mod time.Time) (string, string) {

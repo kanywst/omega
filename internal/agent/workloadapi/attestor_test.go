@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/peer"
 	"google.golang.org/grpc/status"
 
-	"github.com/kanywst/omega/internal/agent/attestor"
+	"github.com/dyokto/omega/internal/agent/attestor"
 )
 
 var errDenied = errors.New("denied")

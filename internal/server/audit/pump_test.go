@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // fakeForwarder records every batch handed to Forward and lets the test

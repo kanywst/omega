@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/federation"
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/federation"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 func TestHasNonEmpty(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/identity"
+	"github.com/dyokto/omega/internal/server/identity"
 )
 
 // TestUpstreamBackendsRestoreTheStoredKeptSet checks that each external

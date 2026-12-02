@@ -1,7 +1,7 @@
 # Omega - Minimum demo scope
 
 > What ships in the current source tree as the "default" demo path. The
-> [GitHub issues](https://github.com/kanywst/omega/issues) sketches what comes next.
+> [GitHub issues](https://github.com/dyokto/omega/issues) sketches what comes next.
 
 ## Goal
 

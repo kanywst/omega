@@ -32,8 +32,8 @@ jobs:
     env:
       OMEGA_TEST_POSTGRES_DSN: postgres://omega:omega@127.0.0.1:5432/omega?sslmode=disable
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -51,8 +51,8 @@ jobs:
   cross:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -62,8 +62,8 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -73,7 +73,7 @@ jobs:
   docker-demo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # The compose stack is the only thing that builds ui/Dockerfile.
       # Without this job a break there is invisible until someone runs
       # `make docker-demo` by hand, which is how COPY /app/public sat
@@ -91,13 +91,13 @@ jobs:
       matrix:
         example: [federation, postgres, postgres-ha, mcp-a2a-delegation, id-jag, local-pdp, scim, audit-siem, oidc-federation, audit-otlp, ca-vault-pki, ca-step-ca, ca-aws-pca, spiffe-bundle-tdf, spire-upstream, spire-upstream-live, spire-interop, spire-authz, ca-rotation, ui-auth]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
       - if: matrix.example == 'ui-auth'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
           cache: npm
@@ -113,8 +113,8 @@ jobs:
   helm:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: azure/setup-helm@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: latest
       - name: helm lint
@@ -128,20 +128,20 @@ jobs:
   kind-csi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Installs kind; the demo creates and deletes its own cluster.
-      - uses: helm/kind-action@v1
+      - uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1
         with:
           install_only: true
-      - uses: azure/setup-helm@v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
       - name: chart + SPIFFE CSI driver, a pod fetches its SVID over csi.spiffe.io
         run: make -C examples/kind-csi demo
 
   kind-operator:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -149,7 +149,7 @@ jobs:
         run: |
           make build
           echo "$PWD/bin" >> "$GITHUB_PATH"
-      - uses: helm/kind-action@v1
+      - uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1
         with:
           cluster_name: omega-operator
       - name: install cert-manager CRDs
@@ -192,8 +192,8 @@ jobs:
   kind-k8s-attest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -201,7 +201,7 @@ jobs:
         run: |
           make build
           echo "$PWD/bin" >> "$GITHUB_PATH"
-      - uses: helm/kind-action@v1
+      - uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1
         with:
           cluster_name: omega-k8s-attest
       - name: run k8s-attest demo
@@ -214,15 +214,15 @@ jobs:
   kind-k8s-workload-attestor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
-      - uses: azure/setup-helm@v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: latest
-      - uses: helm/kind-action@v1
+      - uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1
         with:
           cluster_name: omega-k8s-wl
       - name: run k8s-workload-attestor demo
@@ -234,15 +234,15 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
       - name: go vet
         run: go vet ./...
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
         with:
           # Pinned rather than `latest`: this step is a hard gate, and a
           # new upstream release adding a check would otherwise fail CI
@@ -252,8 +252,8 @@ jobs:
   govulncheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -265,8 +265,8 @@ jobs:
   gosec:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: true
@@ -283,8 +283,8 @@ jobs:
   markdownlint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: '**/*.md'
           config: .markdownlint-cli2.jsonc
@@ -292,8 +292,8 @@ jobs:
   openapi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
       - name: redocly lint
@@ -303,10 +303,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
           cache: npm
@@ -337,20 +337,20 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: log in to ghcr.io
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: extract metadata
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ghcr.io/kanywst/omega
+          images: ghcr.io/dyokto/omega
           tags: |
             type=ref,event=branch
             type=ref,event=pr
@@ -363,7 +363,7 @@ jobs:
       # image is pushed only on tag.
       - name: build (and push on tag)
         id: build
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -377,18 +377,18 @@ jobs:
 
       - name: install cosign
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
 
       # Bind the keyless signature to the immutable digest, not the
       # mutable tag, so a later overwrite of the tag does not silently
       # invalidate the signature. metadata-action only ever emits tags
-      # under the single `ghcr.io/kanywst/omega` image, so one cosign
+      # under the single `ghcr.io/dyokto/omega` image, so one cosign
       # invocation against the digest is enough.
       - name: cosign sign image (keyless)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
-        run: cosign sign --yes "ghcr.io/kanywst/omega@${DIGEST}"
+        run: cosign sign --yes "ghcr.io/dyokto/omega@${DIGEST}"
 
       # SBOM has to be per-platform: anchore/sbom-action wraps Syft,
       # which when given an OCI manifest-list reference resolves to a
@@ -404,7 +404,7 @@ jobs:
           INDEX_DIGEST: ${{ steps.build.outputs.digest }}
         run: |
           set -euo pipefail
-          raw=$(docker buildx imagetools inspect --raw "ghcr.io/kanywst/omega@${INDEX_DIGEST}")
+          raw=$(docker buildx imagetools inspect --raw "ghcr.io/dyokto/omega@${INDEX_DIGEST}")
           amd64=$(echo "$raw" | jq -r '.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest')
           arm64=$(echo "$raw" | jq -r '.manifests[] | select(.platform.os=="linux" and .platform.architecture=="arm64") | .digest')
           [ -n "$amd64" ] || { echo "no linux/amd64 manifest in index" >&2; exit 1; }
@@ -414,18 +414,18 @@ jobs:
 
       - name: generate SPDX SBOM (linux/amd64)
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
-          image: ghcr.io/kanywst/omega@${{ steps.archs.outputs.amd64 }}
+          image: ghcr.io/dyokto/omega@${{ steps.archs.outputs.amd64 }}
           format: spdx-json
           artifact-name: omega-sbom-linux-amd64.spdx.json
           output-file: ./omega-sbom-linux-amd64.spdx.json
 
       - name: generate SPDX SBOM (linux/arm64)
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
-          image: ghcr.io/kanywst/omega@${{ steps.archs.outputs.arm64 }}
+          image: ghcr.io/dyokto/omega@${{ steps.archs.outputs.arm64 }}
           format: spdx-json
           artifact-name: omega-sbom-linux-arm64.spdx.json
           output-file: ./omega-sbom-linux-arm64.spdx.json
@@ -440,20 +440,20 @@ jobs:
           cosign attest --yes \
             --predicate ./omega-sbom-linux-amd64.spdx.json \
             --type spdxjson \
-            "ghcr.io/kanywst/omega@${AMD64}"
+            "ghcr.io/dyokto/omega@${AMD64}"
           cosign attest --yes \
             --predicate ./omega-sbom-linux-arm64.spdx.json \
             --type spdxjson \
-            "ghcr.io/kanywst/omega@${ARM64}"
+            "ghcr.io/dyokto/omega@${ARM64}"
 
       # GitHub-native build provenance (in-toto v1, sigstore-bundled).
       # `gh attestation verify` and `cosign verify-attestation` both
       # accept this format. Pushed to the registry next to the image.
       - name: build provenance attestation
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
-          subject-name: ghcr.io/kanywst/omega
+          subject-name: ghcr.io/dyokto/omega
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
 
@@ -468,17 +468,17 @@ jobs:
       # because GitHub computes effective permissions per job.
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - uses: azure/setup-helm@v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: latest
-      - uses: helm/chart-releaser-action@v1
+      - uses: helm/chart-releaser-action@cae68fefc6b5f367a0275617c9f83181ba54714f # v1
         with:
           charts_dir: charts
         env:
@@ -492,7 +492,7 @@ jobs:
       # downstream verifiers can `cosign verify-blob` after
       # `helm pull`.
       - name: install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
 
       - name: sign chart and upload bundle to GH release
         env:

@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/omega/internal/server/metrics"
-	"github.com/kanywst/omega/internal/server/policy"
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/metrics"
+	"github.com/dyokto/omega/internal/server/policy"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 // localDecisionKind is the audit kind of a decision a node made, kept

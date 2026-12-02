@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/kanywst/omega/internal/server/storage"
+	"github.com/dyokto/omega/internal/server/storage"
 )
 
 func TestSCIMProvisioning(t *testing.T) { exerciseSCIM(t, newStore(t)) }
