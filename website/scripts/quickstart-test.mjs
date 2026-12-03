@@ -121,9 +121,15 @@ try {
       for (const [k, c] of cmds.entries()) {
         const want = k === cmds.length - 1 ? exit : 0;
         ran++;
-        const cd = /^cd\s+(\S+)$/.exec(c.cmd.trim());
-        if (cd) {
-          cwd = path.resolve(cwd, cd[1].replace(/^~(?=\/|$)/, process.env.HOME));
+        if (/^cd(\s|$)/.test(c.cmd.trim())) {
+          // Let bash expand the target (`cd "$(mktemp -d)"`, `cd $DIR`, `cd ~`).
+          const r = spawnSync('bash', ['-c', `${c.cmd} && pwd`], { cwd, env, encoding: 'utf8' });
+          if (r.status !== 0) {
+            failed++;
+            console.log(`FAIL ${b.file}:${b.line} $ ${c.cmd}\n  ${r.stderr.trim()}`);
+            continue;
+          }
+          cwd = r.stdout.trim().split('\n').at(-1);
           console.log(`ok   ${b.file}:${b.line} $ ${c.cmd}`);
           continue;
         }
