@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/projects/omega.png" width="96" alt="omega">
+
 # Omega
 
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/dyokto/omega/badge)](https://scorecard.dev/viewer/?uri=github.com/dyokto/omega)
