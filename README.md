@@ -47,6 +47,10 @@ All three are evaluated by the same Cedar policies and recorded in the same log.
 
 ## Quickstart
 
+The [quick start](docs/quickstart.md) runs the binary on its own, shows an AuthZEN evaluation denied and then permitted, and issues an X.509-SVID. Docs site: <https://dyokto.github.io/omega/>.
+
+The full stack in containers:
+
 ```bash
 git clone https://github.com/dyokto/omega
 cd omega
