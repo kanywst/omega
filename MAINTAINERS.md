@@ -6,9 +6,9 @@ See [GOVERNANCE.md](GOVERNANCE.md) for how maintainers are nominated.
 
 ## Active maintainers
 
-| Name      | GitHub                                       | Areas                |
-| --------- | -------------------------------------------- | -------------------- |
-| kanywst   | [@kanywst](https://github.com/kanywst)       | All (project lead)   |
+| Name | GitHub | Company/Organization | Areas |
+| --- | --- | --- | --- |
+| kanywst | [@kanywst](https://github.com/kanywst) | Independent | All (project lead) |
 
 ## Emeritus maintainers
 
