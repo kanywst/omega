@@ -1,4 +1,4 @@
-.PHONY: all build cross test cover lint tidy clean demo docker-up docker-down docker-demo docker-demo-down install run-server run-agent observability-up observability-down
+.PHONY: all build cross test cover lint tidy clean demo demo-gif docker-up docker-down docker-demo docker-demo-down install run-server run-agent observability-up observability-down
 
 BIN        := bin/omega
 DIST       := dist
@@ -47,6 +47,11 @@ run-agent: build
 # Bring up control plane + agent + demo client in tmux-style background.
 demo: build
 	@./scripts/demo.sh
+
+# Re-renders demo/demo-dark.gif and demo/demo-light.gif for the README.
+# Needs vhs v0.12.1; see demo/render.sh.
+demo-gif:
+	demo/render.sh
 
 # Bring up the full stack (control plane + agents + hello-svid demo + UI) and
 # leave it running. Open http://127.0.0.1:3000 for the dashboard, :8080 for
