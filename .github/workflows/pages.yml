@@ -48,7 +48,7 @@ concurrency:
 jobs:
   build:
     name: build and check links
-    if: github.event_name != 'workflow_run' || startsWith(github.event.workflow_run.head_branch, 'v')
+    if: github.event_name != 'workflow_run' || (startsWith(github.event.workflow_run.head_branch, 'v') && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -118,7 +118,7 @@ jobs:
   # commit and fails if a command's exit code or output differs from the page.
   quickstart:
     name: quick start runs as written
-    if: github.event_name != 'workflow_run' || startsWith(github.event.workflow_run.head_branch, 'v')
+    if: github.event_name != 'workflow_run' || (startsWith(github.event.workflow_run.head_branch, 'v') && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
