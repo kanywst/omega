@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced, hidden, at the start of demo/demo.tape. Builds omega, issues a
 # throwaway demo CA with openssl, and starts on loopback:
 #   - the control plane on 127.0.0.1:18443 (mTLS, --require-auth), with one
@@ -7,6 +8,8 @@
 # The ports are fixed so every render shows the same commands. Nothing
 # leaves the machine. demo_cleanup stops both and removes the directory.
 demo_repo=$PWD
+# Build output goes to build.log: on a cold module cache "go: downloading"
+# lines would scroll the SETUP_OK marker out of what the tape waits on.
 demo_dir=$(mktemp -d "${TMPDIR:-/tmp}/omega-demo.XXXXXX")
 demo_pids=()
 demo_cleanup() {
@@ -15,7 +18,7 @@ demo_cleanup() {
 }
 demo_fail() { echo "setup: $1" >&2; demo_cleanup; return 1; }
 
-go build -o "$demo_dir/bin/omega" ./cmd/omega || { demo_fail "build"; return 1; }
+go build -o "$demo_dir/bin/omega" ./cmd/omega >>"$demo_dir/build.log" 2>&1 || { tail -20 "$demo_dir/build.log"; demo_fail "build"; return 1; }
 export PATH="$demo_dir/bin:$PATH"
 cd "$demo_dir" || return 1
 mkdir -p pki policies
