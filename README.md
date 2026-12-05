@@ -9,6 +9,11 @@
 
 Omega issues or consumes SPIFFE identities, decides what each one may do with an AuthZEN 1.0 PDP backed by Cedar, and records every decision in a tamper-evident audit log. Services, people and AI agents go through the same policy engine and the same log.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="demo/demo-dark.gif">
+  <img alt="An AuthZEN evaluation asks whether spiffe://omega.local/media/web may read doc-1, and the node agent's local PDP allows it under the file policy. A root admin stores a Cedar forbid with omega policy apply; on its next sync the agent denies the same request and names api/block-media-web::policy0 as the reason" src="demo/demo-light.gif" width="800">
+</picture>
+
 ## Why
 
 SPIFFE and SPIRE are the standard for workload identity, but they stop at issuance; authorization is out of their scope. AuthZEN 1.0 became a Final Specification on 2026-01-12 and there are many PDPs (Aserto, AVP, Axiomatics, Cerbos, EmpowerID, OpenFGA, Permit.io, PingAuthorize, PlainID, SGNL, Topaz, WSO2 and others), but none of them is also the identity provider for the subjects it decides about. Omega puts the two together: the SPIFFE ID is the AuthZEN subject.
