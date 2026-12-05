@@ -132,7 +132,7 @@ $ curl -sS -X POST http://127.0.0.1:8080/access/v1/evaluation \
 {"decision":true,"context":{"reasons":["media-may-read"]},"reasons":["media-may-read"]}
 ```
 
-`reasons` names the policy that permitted it. A workload outside `media` is still denied:
+`context.reasons` names the policy that permitted it. The top-level `reasons` repeats it: AuthZEN 1.0 defines only `decision` and `context`, and Omega keeps the extra key for PEPs written before `context` existed ([deviations](conformance-authzen.md#deviations-worth-reading-before-integrating)). A workload outside `media` is still denied:
 
 ```console
 $ curl -sS -X POST http://127.0.0.1:8080/access/v1/evaluation \
