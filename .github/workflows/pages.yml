@@ -30,7 +30,8 @@ on:
   # gh-pages:index.yaml. workflow_run, not a workflow_call from that job: it
   # runs from the default branch, so the site is built from main and the
   # github-pages environment's branch rule applies to main, not to the tag.
-  # It fires for every ci run; the jobs below run only for tag runs.
+  # It fires for every ci run; the jobs below run only for a successful run
+  # on a pushed v0.* or v1.* tag.
   workflow_run:
     workflows: [ci]
     types: [completed]
@@ -48,7 +49,7 @@ concurrency:
 jobs:
   build:
     name: build and check links
-    if: github.event_name != 'workflow_run' || (startsWith(github.event.workflow_run.head_branch, 'v') && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && (startsWith(github.event.workflow_run.head_branch, 'v0.') || startsWith(github.event.workflow_run.head_branch, 'v1.')) && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -118,7 +119,7 @@ jobs:
   # commit and fails if a command's exit code or output differs from the page.
   quickstart:
     name: quick start runs as written
-    if: github.event_name != 'workflow_run' || (startsWith(github.event.workflow_run.head_branch, 'v') && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && (startsWith(github.event.workflow_run.head_branch, 'v0.') || startsWith(github.event.workflow_run.head_branch, 'v1.')) && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
