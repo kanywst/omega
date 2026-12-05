@@ -1,0 +1,120 @@
+/*
+ * dyokto docs theme, shared by every project site. Cool neutrals with one
+ * accent, ink blue; green and red are kept for allow and deny. Project colours
+ * and fonts go in the file named by `css` in site.config.mjs, which loads after
+ * this one and can override any variable here.
+ */
+
+:root {
+  --sl-font: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Commit Mono has the box-drawing glyphs (U+2500-257F) that chain and tree
+     output uses; IBM Plex Mono's webfont subsets do not. */
+  --sl-font-mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sl-text-h1: 2.25rem;
+  --sl-line-height: 1.65;
+
+  /* Dark. */
+  --sl-color-accent-low: #0f2347;
+  --sl-color-accent: #8ab4ff;
+  --sl-color-accent-high: #d6e4ff;
+  --sl-color-white: #e6edf3;
+  --sl-color-gray-1: #d0d7de;
+  --sl-color-gray-2: #b1bac4;
+  --sl-color-gray-3: #8d96a0;
+  --sl-color-gray-4: #6e7681;
+  --sl-color-gray-5: #30363d;
+  --sl-color-gray-6: #161b22;
+  --sl-color-black: #0d1117;
+
+  --dy-accent: #8ab4ff;
+  --dy-accent-ink: #8ab4ff;
+  --dy-on-accent: #0d1117;
+  --dy-allow: #4ac17e;
+  --dy-deny: #f0716a;
+  --dy-rule: #262c34;
+  --dy-panel: #11161d;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e3ebfa;
+  --sl-color-accent: #0b3d91;
+  --sl-color-accent-high: #072a66;
+  --sl-color-white: #161e25;
+  --sl-color-gray-1: #232d36;
+  --sl-color-gray-2: #38444f;
+  --sl-color-gray-3: #52606b;
+  --sl-color-gray-4: #7b8791;
+  --sl-color-gray-5: #cdd4d9;
+  --sl-color-gray-6: #eef1f3;
+  --sl-color-gray-7: #f6f8f9;
+  --sl-color-black: #ffffff;
+
+  --dy-accent: #0b3d91;
+  --dy-accent-ink: #0b3d91;
+  --dy-on-accent: #ffffff;
+  --dy-allow: #1a7444;
+  --dy-deny: #b42318;
+  --dy-rule: #e2e7ea;
+  --dy-panel: #f7f8fa;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  letter-spacing: -0.012em;
+}
+h1#_top {
+  letter-spacing: -0.02em;
+}
+.sl-markdown-content table {
+  font-size: var(--sl-text-sm);
+}
+.sl-markdown-content code {
+  font-size: 0.875em;
+}
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Tabs built by public/site.js from <!-- tabs --> blocks. Without JavaScript the
+   labels stay as plain headings over each option. */
+.dy-tab-label {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+.dy-tabs-ready {
+  margin-top: 1rem;
+}
+.dy-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+}
+.sl-markdown-content .dy-tablist button {
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sl-markdown-content .dy-tablist button[aria-selected='true'] {
+  color: var(--sl-color-white);
+  border-bottom-color: var(--dy-accent);
+}
+.sl-markdown-content .dy-tablist button:hover {
+  color: var(--sl-color-white);
+}
+.dy-tab-panel > :first-child {
+  margin-top: 0.75rem;
+}

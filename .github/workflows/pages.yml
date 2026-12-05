@@ -1,0 +1,155 @@
+name: pages
+
+# Builds the docs site in website/ from the repository's Markdown, checks its
+# links offline, runs the quick start, and deploys to GitHub Pages from main.
+# Pull requests build and test but never deploy. Template: dyokto/.github docs-site/.
+#
+# The same Pages site is the Helm chart repository: `helm repo add omega
+# https://dyokto.github.io/omega/` reads /index.yaml. chart-releaser (the
+# chart-release job in ci.yml) keeps that index on the gh-pages branch, so every
+# build copies it into the site, and the site is deployed again after every
+# release tag's ci run so a new chart version is served.
+
+on:
+  push:
+    branches: [main]
+    paths: &site-paths
+      - "website/**"
+      - "docs/**"
+      - "*.md"
+      - ".github/workflows/pages.yml"
+      # What the quick start builds and reads, so a change that alters its
+      # output runs it again.
+      - "go.mod"
+      - "go.sum"
+      - "**/*.go"
+      - "examples/local-pdp/policies/**"
+  pull_request:
+    paths: *site-paths
+  # After a release: ci.yml's chart-release job has added the new chart to
+  # gh-pages:index.yaml. workflow_run, not a workflow_call from that job: it
+  # runs from the default branch, so the site is built from main and the
+  # github-pages environment's branch rule applies to main, not to the tag.
+  # It fires for every ci run; the jobs below run only for a successful run
+  # on a pushed v0.* or v1.* tag.
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One group per release tag for workflow_run, so a later ci run cannot
+  # replace a pending release deploy.
+  group: pages-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build and check links
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && (startsWith(github.event.workflow_run.head_branch, 'v0.') || startsWith(github.event.workflow_run.head_branch, 'v1.')) && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: install
+        run: npm ci
+      # `npm run build` runs scripts/sync-docs.mjs first, which copies the
+      # repository Markdown into src/content/docs.
+      - name: build
+        run: npm run build
+      # Serve the Helm repository index at /index.yaml, byte for byte as
+      # chart-releaser wrote it. The chart URLs in it point to GitHub release
+      # assets, so the index is the only file needed. A deploy without it would
+      # break `helm repo add`, so only a pull request may build without it.
+      - name: add the Helm repository index from gh-pages
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          rm -f dist/index.yaml
+          if git fetch --no-tags --depth=1 origin gh-pages \
+            && git show FETCH_HEAD:index.yaml > dist/index.yaml \
+            && grep -qx 'apiVersion: v1' dist/index.yaml \
+            && grep -qx 'entries:' dist/index.yaml; then
+            echo "index.yaml from gh-pages $(git rev-parse --short FETCH_HEAD), $(grep -c '^    version:' dist/index.yaml) chart versions"
+          else
+            rm -f dist/index.yaml
+            if [ "$EVENT" = pull_request ]; then
+              echo "::warning::no Helm index.yaml on gh-pages; the site is built without it"
+            else
+              echo "::error::no Helm index.yaml on gh-pages; refusing to deploy a site that breaks helm repo add"
+              exit 1
+            fi
+          fi
+      # The site is served under /omega, so check it from a directory laid out
+      # the same way. Offline: internal links and anchors only, no network.
+      - name: lay out the site under its base path
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -R dist "$RUNNER_TEMP/site/omega"
+      - name: check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments
+            --root-dir ${{ runner.temp }}/site
+            --index-files index.html
+            ${{ runner.temp }}/site/omega
+          fail: true
+          jobSummary: true
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: website/dist
+
+  # Runs every ```console block in docs/quickstart.md against a build from this
+  # commit and fails if a command's exit code or output differs from the page.
+  quickstart:
+    name: quick start runs as written
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && (startsWith(github.event.workflow_run.head_branch, 'v0.') || startsWith(github.event.workflow_run.head_branch, 'v1.')) && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: run the quick start
+        working-directory: website
+        run: node scripts/quickstart-test.mjs
+
+  deploy:
+    name: deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, quickstart]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

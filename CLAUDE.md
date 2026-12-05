@@ -89,7 +89,7 @@ Tagged `v*` pushes (e.g. `v0.0.2`) trigger:
 1. `image` job builds and pushes the multi-arch container to `ghcr.io/dyokto/omega:<tag>`.
 2. `chart-release` job (gated on `test` + `helm` passing) packages `charts/omega`, appends to `index.yaml`, and pushes both to the `gh-pages` branch via `helm/chart-releaser-action`.
 
-The Helm chart repo is served at `https://dyokto.github.io/omega/` (GitHub Pages → `gh-pages` / root). Consumers use:
+The Helm chart repo is served at `https://dyokto.github.io/omega/index.yaml`, next to the docs site. GitHub Pages deploys from `.github/workflows/pages.yml`, which copies `index.yaml` from the `gh-pages` branch into the site unchanged and runs again after every tag's `ci` run (`workflow_run`), so a new chart is served once `chart-release` has pushed it. Consumers use:
 
 ```bash
 helm repo add omega https://dyokto.github.io/omega
@@ -97,7 +97,7 @@ helm repo update
 helm install omega omega/omega --version <tag>
 ```
 
-**Don't hand-edit the `gh-pages` branch.** It's owned by chart-releaser; the only manual touch was the bootstrap orphan commit so the action could find an existing branch on first run. The site root returns 404 by design (no `index.html`); only `/index.yaml` and the `.tgz` URLs in it are meant to be hit.
+**Don't hand-edit the `gh-pages` branch.** It's owned by chart-releaser; the only manual touch was the bootstrap orphan commit so the action could find an existing branch on first run. The `.tgz` URLs in `index.yaml` point to GitHub release assets, so `index.yaml` is the only file the site needs from the branch. A `pages.yml` run on `main` fails rather than deploy without it.
 
 If a tag's `chart-release` job fails the typical cause is a missing or stale `gh-pages` branch — check that the branch exists and has a valid `index.yaml` before re-running the job.
 

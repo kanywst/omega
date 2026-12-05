@@ -147,7 +147,7 @@ cmd.Flags().StringVar(&caBackend, "ca-backend", "disk", "CA backend (disk|vault-
 
 var vaultPKIAddr, vaultPKIToken, vaultPKIRole string
 cmd.Flags().StringVar(&vaultPKIAddr,  "ca-vault-pki-addr",  "", "Vault PKI base URL (when --ca-backend=vault-pki)")
-cmd.Flags().StringVar(&vaultPKIToken, "ca-vault-pki-token", "", "Vault token; prefer file://path or env: for production")
+cmd.Flags().StringVar(&vaultPKIToken, "ca-vault-pki-token", "", "Vault token; prefer --ca-vault-pki-token-file or OMEGA_VAULT_PKI_TOKEN in production")
 cmd.Flags().StringVar(&vaultPKIRole,  "ca-vault-pki-role",  "", "Vault PKI role")
 ```
 
