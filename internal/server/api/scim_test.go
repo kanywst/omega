@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -284,6 +285,48 @@ func TestSCIMRejectsMalformedRequests(t *testing.T) {
 		if code, body := e.do(t, tc.method, tc.path, tc.body); code != tc.want {
 			t.Errorf("%s: %d %v, want %d", name, code, body, tc.want)
 		}
+	}
+}
+
+func TestSCIMFilterValuesUseJSONEscapes(t *testing.T) {
+	e := newSCIMEnv(t)
+	if code, body := e.do(t, "POST", "/Users", map[string]any{"userName": "a/b", "externalId": "00u1"}); code != http.StatusCreated {
+		t.Fatalf("create a/b: %d %v", code, body)
+	}
+	if code, body := e.do(t, "POST", "/Users", map[string]any{"userName": "\U0001F600", "externalId": "00u2"}); code != http.StatusCreated {
+		t.Fatalf("create emoji user: %d %v", code, body)
+	}
+	for _, value := range []string{`a\/b`, `\ud83d\ude00`} {
+		code, list := e.do(t, "GET", "/Users?filter="+url.QueryEscape(`userName eq "`+value+`"`), nil)
+		if code != http.StatusOK || list["totalResults"].(float64) != 1 {
+			t.Errorf("JSON escape %s: %d %v", value, code, list)
+		}
+	}
+	for _, value := range []string{`\x41`, `\101`, `\a`} {
+		code, body := e.do(t, "GET", "/Users?filter="+url.QueryEscape(`userName eq "`+value+`"`), nil)
+		if code != http.StatusBadRequest || body["scimType"] != "invalidFilter" {
+			t.Errorf("non-JSON escape %s: %d %v", value, code, body)
+		}
+	}
+
+	// The member filter path follows the same rules.
+	_, u := e.do(t, "POST", "/Users", map[string]any{"userName": "carol", "externalId": "00u3"})
+	uid := u["id"].(string)
+	code, g := e.do(t, "POST", "/Groups", map[string]any{"displayName": "Escapes", "members": []map[string]string{{"value": uid}}})
+	if code != http.StatusCreated {
+		t.Fatalf("create group: %d %v", code, g)
+	}
+	gid := g["id"].(string)
+	escaped := fmt.Sprintf(`\u%04x`, uid[0]) + uid[1:]
+	if code, body := e.do(t, "PATCH", "/Groups/"+gid, patchOp(map[string]any{"op": "remove", "path": `members[value eq "` + escaped + `"]`})); code != http.StatusOK {
+		t.Fatalf("remove escaped member: %d %v", code, body)
+	}
+	_, got := e.do(t, "GET", "/Groups/"+gid, nil)
+	if members, _ := got["members"].([]any); len(members) != 0 {
+		t.Errorf("member not removed: %v", members)
+	}
+	if code, _ := e.do(t, "PATCH", "/Groups/"+gid, patchOp(map[string]any{"op": "remove", "path": `members[value eq "\x41"]`})); code != http.StatusBadRequest {
+		t.Errorf("non-JSON escape in member path: %d", code)
 	}
 }
 

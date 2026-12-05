@@ -241,6 +241,17 @@ func oneSegment(v string) bool {
 
 var scimFilter = regexp.MustCompile(`(?i)^\s*([A-Za-z.]+)\s+eq\s+"((?:[^"\\]|\\.)*)"\s*$`)
 
+// scimFilterValue decodes a quoted SCIM filter value. RFC 7644 §3.4.2.2 defines
+// compValue with the string rules of JSON (RFC 7159), so `\/` and surrogate
+// pairs are valid and Go-only escapes such as `\x41` or `\101` are not.
+func scimFilterValue(quoted string) (string, error) {
+	var v string
+	if err := json.Unmarshal([]byte(`"`+quoted+`"`), &v); err != nil {
+		return "", err
+	}
+	return v, nil
+}
+
 // parseFilter supports `<attr> eq "<value>"` on the attributes allowed.
 func parseFilter(f string, allowed ...string) (attr, value string, err error) {
 	if strings.TrimSpace(f) == "" {
@@ -252,7 +263,7 @@ func parseFilter(f string, allowed ...string) (attr, value string, err error) {
 	}
 	for _, a := range allowed {
 		if strings.EqualFold(m[1], a) {
-			v, uerr := strconv.Unquote(`"` + m[2] + `"`)
+			v, uerr := scimFilterValue(m[2])
 			if uerr != nil {
 				return "", "", &scimBadRequest{"invalidFilter", "malformed filter value"}
 			}
@@ -757,7 +768,7 @@ func (s *Server) scimReplaceGroup(w http.ResponseWriter, r *http.Request, cfg SC
 	scimJSON(w, http.StatusOK, groupJSON(r, cfg, g, true))
 }
 
-var memberFilterPath = regexp.MustCompile(`(?i)^members\[\s*value\s+eq\s+"([^"]*)"\s*\]$`)
+var memberFilterPath = regexp.MustCompile(`(?i)^members\[\s*value\s+eq\s+"((?:[^"\\]|\\.)*)"\s*\]$`)
 
 func (s *Server) scimPatchGroup(w http.ResponseWriter, r *http.Request, cfg SCIMConfig) {
 	p, ok := decodePatch(w, r)
@@ -815,7 +826,11 @@ func (s *Server) applyGroupOp(t *storage.SCIMTx, g *storage.SCIMGroup, op, path 
 		return err
 	}
 	if m := memberFilterPath.FindStringSubmatch(path); m != nil && op == "remove" {
-		return t.PatchMembers(g.ID, nil, []string{m[1]})
+		id, err := scimFilterValue(m[1])
+		if err != nil {
+			return &scimBadRequest{"invalidPath", "malformed member filter value"}
+		}
+		return t.PatchMembers(g.ID, nil, []string{id})
 	}
 	switch {
 	case strings.EqualFold(path, "members"):
